@@ -70,7 +70,8 @@ def solve_one(U, sets):
                     break
             rest ^= b
         # try coverers covering most first
-        for s in sorted(pick_list, key=lambda s: -(s & uncovered).bit_count()):
+        ordered = sorted(pick_list, key=lambda s: -(s & uncovered).bit_count())
+        for s in ordered:
             search(uncovered & ~s, chosen + 1)
 
     search(full, 0)
